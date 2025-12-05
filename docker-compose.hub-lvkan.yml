@@ -63,7 +63,7 @@ services:
   # FastAPI后端服务
   backend:
     # 支持本地构建或从Docker Hub拉取
-    # 本地构建: docker-compose -f docker-compose.hub-lvkan.yml build backend
+    # 本地构建: podman-compose -f docker-compose.hub-lvkan.yml up -d --build backend
     # 拉取镜像: docker-compose -f docker-compose.hub-lvkan.yml pull backend
     build:
       context: .
