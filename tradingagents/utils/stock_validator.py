@@ -668,13 +668,21 @@ class StockDataPreparer:
 
             recent_trade_date_str = recent_trade_date.strftime('%Y-%m-%d')
 
-            # 判断数据是否最新（允许1天的延迟）
+            # 判断数据是否最新（允许0/1天的延迟）
+            delay_day = 0
+            if recent_trade_date.date() == latest_date:
+                if recent_trade_date.hour < 17 or (recent_trade_date.hour ==17 and recent_trade_date.minute<30): 
+                    delay_day = 1
+                    logger.info(f"🔄 [A股数据] 当前时间: {recent_trade_date}在17:30之前, 所以延迟:{delay_day}天取上次数据")
+            
             is_latest = False
             if latest_date:
                 latest_date_str = str(latest_date)[:10]  # 取前10个字符 YYYY-MM-DD
                 latest_dt = datetime.strptime(latest_date_str, '%Y-%m-%d')
                 days_diff = (recent_trade_date - latest_dt).days
-                is_latest = days_diff <= 1  # 允许1天延迟
+                is_latest = days_diff <= delay_day  # 允许0/1天延迟
+                logger.info(f"🔄 [A股数据] 判断数据是否最新: {is_latest}, 最新日期:{latest_date_str}")
+
 
             message = f"找到{record_count}条记录，最新日期: {latest_date}"
             if not is_latest:
