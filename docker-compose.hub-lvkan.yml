@@ -54,7 +54,7 @@ services:
     networks:
       - tradingagents-network
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "tradingagents123", "ping"]
+      test: [ "CMD", "redis-cli", "-a", "tradingagents123", "ping" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -64,6 +64,7 @@ services:
   backend:
     # 支持本地构建或从Docker Hub拉取
     # 本地构建: podman-compose -f docker-compose.hub-lvkan.yml up -d --build backend
+    # （强制重新创建容器） podman-compose -f docker-compose.hub-lvkan.yml up -d --build --force-recreate backend
     # 拉取镜像: docker-compose -f docker-compose.hub-lvkan.yml pull backend
     build:
       context: .
@@ -140,7 +141,7 @@ services:
     networks:
       - tradingagents-network
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/api/health" ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -166,12 +167,11 @@ services:
     networks:
       - tradingagents-network
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80"]
+      test: [ "CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80" ]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 10s
-
   # Nginx 反向代理
   # ports可以改为8080:80,或者其它的端口映射，前面一个是外部的端口，后面一个是容器内的端口
   #nginx:
@@ -203,4 +203,3 @@ volumes:
 networks:
   tradingagents-network:
     driver: bridge
-

@@ -670,7 +670,7 @@ class StockDataPreparer:
 
             # 判断数据是否最新（允许0/1天的延迟）
             delay_day = 0
-            if recent_trade_date.date() == latest_date:
+            if recent_trade_date.date().strftime('%Y-%m-%d') == latest_date:
                 if recent_trade_date.hour < 17 or (recent_trade_date.hour ==17 and recent_trade_date.minute<30): 
                     delay_day = 1
                     logger.info(f"🔄 [A股数据] 当前时间: {recent_trade_date}在17:30之前, 所以延迟:{delay_day}天取上次数据")
