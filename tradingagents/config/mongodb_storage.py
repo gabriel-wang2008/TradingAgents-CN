@@ -213,7 +213,7 @@ class MongoDBStorage:
                 stats = result[0]
                 return {
                     'period_days': days,
-                    'total_cost': round(stats.get('total_cost', 0), 4),
+                    'total_cost': round(stats.get('total_cost', 0), 6),
                     'total_input_tokens': stats.get('total_input_tokens', 0),
                     'total_output_tokens': stats.get('total_output_tokens', 0),
                     'total_requests': stats.get('total_requests', 0)
@@ -264,7 +264,7 @@ class MongoDBStorage:
             for result in results:
                 provider = result['_id']
                 provider_stats[provider] = {
-                    'cost': round(result.get('cost', 0), 4),
+                    'cost': round(result.get('cost', 0), 6),
                     'input_tokens': result.get('input_tokens', 0),
                     'output_tokens': result.get('output_tokens', 0),
                     'requests': result.get('requests', 0)

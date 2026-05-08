@@ -612,7 +612,7 @@ class ConfigManager:
         
         return {
             "period_days": days,
-            "total_cost": round(total_cost, 4),
+            "total_cost": round(total_cost, 6),
             "total_input_tokens": total_input_tokens,
             "total_output_tokens": total_output_tokens,
             "total_requests": len(recent_records),

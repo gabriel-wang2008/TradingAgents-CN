@@ -68,7 +68,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.backend
-    image: hsliup/tradingagents-backend:latest
+    image: gabriel-wang2008/tradingagents-backend:latest
     container_name: tradingagents-backend-v1
     restart: unless-stopped
     expose:
@@ -152,7 +152,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.frontend
-    image: hsliup/tradingagents-frontend:latest
+    image: gabriel-wang2008/tradingagents-frontend:latest
     container_name: tradingagents-frontend-v1
     restart: unless-stopped
     expose:

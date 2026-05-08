@@ -37,7 +37,7 @@ def test_deepseek_cost_calculation():
         
         # 创建DeepSeek实例
         llm = ChatDeepSeek(
-            model="deepseek-chat",
+            model="deepseek-v4-flash",
             temperature=0.1,
             max_tokens=100
         )
@@ -119,8 +119,8 @@ def test_cost_precision():
     ]
     
     for input_tokens, output_tokens in test_cases:
-        cost = config_manager.calculate_cost("deepseek", "deepseek-chat", input_tokens, output_tokens)
-        print(f"   {input_tokens:4d}+{output_tokens:4d} tokens = ¥{cost:.6f}")
+        cost, currency = config_manager.calculate_cost("deepseek", "deepseek-v4-flash", input_tokens, output_tokens)
+        print(f"   {input_tokens:4d}+{output_tokens:4d} tokens = {currency} {cost:.6f}")
 
 def main():
     """主函数"""

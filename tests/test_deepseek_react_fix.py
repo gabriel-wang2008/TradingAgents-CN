@@ -33,7 +33,7 @@ def test_deepseek_react_market_analyst():
         
         # 创建DeepSeek LLM
         deepseek_llm = ChatDeepSeek(
-            model="deepseek-chat",
+            model="deepseek-v4-flash",
             temperature=0.1,
             max_tokens=2000
         )

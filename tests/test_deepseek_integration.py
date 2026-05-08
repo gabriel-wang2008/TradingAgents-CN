@@ -47,7 +47,7 @@ def test_deepseek_adapter():
         from tradingagents.llm.deepseek_adapter import DeepSeekAdapter, create_deepseek_adapter
         
         # 测试适配器创建
-        adapter = create_deepseek_adapter(model="deepseek-chat")
+        adapter = create_deepseek_adapter(model="deepseek-v4-flash")
         print("✅ 适配器创建成功")
         
         # 测试模型信息
